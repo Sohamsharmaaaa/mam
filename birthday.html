@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Mam</title>
+
+<style>
+
+body{
+font-family: Arial;
+margin:0;
+background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+}
+
+/* floating images */
+
+.floating-container{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.float-img{
+position:absolute;
+width:90px;
+border-radius:15px;
+animation:float 10s infinite linear;
+opacity:0.9;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh)}
+100%{transform:translateY(-120px)}
+}
+
+/* card */
+
+.container{
+background:white;
+padding:25px;
+border-radius:20px;
+width:90%;
+max-width:420px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+z-index:2;
+}
+
+.hidden{
+display:none;
+}
+
+button{
+padding:10px 20px;
+border:none;
+border-radius:10px;
+margin:8px;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+.yes{
+background:#28a745;
+color:white;
+}
+
+.no{
+background:#ff4b5c;
+color:white;
+position:absolute;
+}
+
+img.gallery{
+width:100px;
+border-radius:10px;
+margin:6px;
+}
+
+input{
+padding:10px;
+width:80%;
+border-radius:10px;
+border:1px solid #ccc;
+}
+
+.hifi{
+font-size:60px;
+animation:pop 1s infinite alternate;
+}
+
+@keyframes pop{
+from{transform:scale(1)}
+to{transform:scale(1.3)}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- floating mam images -->
+<div class="floating-container">
+
+<img class="float-img" src="mam1.jpg" style="left:10%;animation-duration:12s;">
+<img class="float-img" src="mam2.jpg" style="left:30%;animation-duration:9s;">
+<img class="float-img" src="mam3.jpeg" style="left:60%;animation-duration:11s;">
+<img class="float-img" src="mam4.jpeg" style="left:80%;animation-duration:10s;">
+
+</div>
+
+<div class="container">
+
+<!-- page1 -->
+
+<div id="page1">
+
+<h2>I am your favourite student? 😄</h2>
+
+<button class="yes" onclick="showGallery()">YES</button>
+
+<button class="no" id="noBtn">NO</button>
+
+</div>
+
+
+<!-- page2 -->
+
+<div id="gallery" class="hidden">
+
+<h2>🎂 Happy Birthday Sneha Mam 🎂</h2>
+
+<p>Best wishes from Soham Sharma</p>
+
+<img class="gallery" src="mam3.jpeg">
+<img class="gallery" src="mam2.jpg">
+<img class="gallery" src="mam5.jpeg">
+
+<br>
+
+<button onclick="startQuiz()">Start Quiz 🎉</button>
+
+</div>
+
+
+<!-- quiz -->
+
+<div id="quiz" class="hidden">
+
+<h3 id="question"></h3>
+
+<div id="options"></div>
+
+<input id="textAnswer" class="hidden" placeholder="Write answer here">
+
+<br><br>
+
+<button id="submitBtn" class="hidden" onclick="checkText()">Submit</button>
+
+</div>
+
+
+<!-- final page -->
+
+<div id="end" class="hidden">
+
+<h2 id="agreement"></h2>
+
+<p>Wish you many many happy returns of the day 🎉</p>
+
+<div class="hifi">🙌</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* NO button run away */
+
+let noBtn=document.getElementById("noBtn")
+
+noBtn.addEventListener("mouseover",()=>{
+
+let x=Math.random()*250
+let y=Math.random()*200
+
+noBtn.style.left=x+"px"
+noBtn.style.top=y+"px"
+
+})
+
+
+/* navigation */
+
+function showGallery(){
+
+page1.classList.add("hidden")
+gallery.classList.remove("hidden")
+
+}
+
+function startQuiz(){
+
+gallery.classList.add("hidden")
+quiz.classList.remove("hidden")
+
+loadQuestion()
+
+}
+
+
+/* quiz data */
+
+let q=0
+let finalAnswer=""
+
+const questions=[
+
+{
+question:"What subject did you teach us Mam?",
+options:["Ethical Hacking","FCS","OS"],
+answer:"FCS"
+},
+
+{
+question:"When are you giving party Mam?",
+options:["Tomorrow","Instantly paying 1000rs"],
+answer:"Instantly paying 1000rs"
+},
+
+{
+question:"Where are my grapes? 🍇🤔",
+text:true
+
+}
+
+]
+
+
+function loadQuestion(){
+
+let current=questions[q]
+
+question.innerText=current.question
+options.innerHTML=""
+
+textAnswer.classList.add("hidden")
+submitBtn.classList.add("hidden")
+
+if(current.text){
+
+textAnswer.classList.remove("hidden")
+submitBtn.classList.remove("hidden")
+
+}
+
+else{
+
+current.options.forEach(opt=>{
+
+let btn=document.createElement("button")
+btn.innerText=opt
+
+btn.onclick=()=>checkAnswer(opt)
+
+options.appendChild(btn)
+
+})
+
+}
+
+}
+
+
+function checkAnswer(choice){
+
+if(choice===questions[q].answer){
+
+q++
+loadNext()
+
+}else{
+
+alert("Try again 😄")
+
+}
+
+}
+
+
+function loadNext(){
+
+if(q<questions.length){
+
+loadQuestion()
+
+}else{
+
+finish()
+
+}
+
+}
+
+
+function checkText(){
+
+finalAnswer=textAnswer.value
+
+finish()
+
+}
+
+
+function finish(){
+
+quiz.classList.add("hidden")
+end.classList.remove("hidden")
+
+agreement.innerText=
+"From Sneha Mam to Soham Sharma: "+finalAnswer
+
+}
+
+</script>
+
+</body>
+</html>
+
